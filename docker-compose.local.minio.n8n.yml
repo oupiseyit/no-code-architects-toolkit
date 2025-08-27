@@ -15,6 +15,23 @@ services:
     networks:
       - nca-network
 
+  baserow:
+    image: baserow/baserow:1.32.5
+    container_name: baserow-01
+    environment:
+      - BASEROW_PUBLIC_URL=http://localhost:85
+      - BASEROW_INITIAL_USER_EMAIL=oupisey.it@gmail.com
+      - BASEROW_INITIAL_USER_PASSWORD=nSLBxZE3s5xFqsSy
+    volumes:
+      - /Users/pisey/Documents/001-Pisey/013-n8n/baserow-data:/baserow/data
+    ports:
+      - "85:80"
+      - "8443:443"
+    restart: unless-stopped
+    shm_size: 256mb
+    networks:
+      - nca-network
+
   minio:
     image: minio/minio:latest
     command: server /data --console-address ":9001"
